@@ -14,11 +14,9 @@ Website: **[sdex.dev/id](https://sdex.dev/id/)**
 
 ## Download
 
-- **[Latest APK from GitHub Releases](https://github.com/sdex/AndroidIDeditorV2/releases/latest)**:
+**[Latest APK from GitHub Releases](https://github.com/sdex/AndroidIDeditorV2/releases/latest)**:
   download the `.apk` and install it. To update, install the new APK over the old one; your backups
   and activation are kept.
-- **Obtainium**: add `https://github.com/sdex/AndroidIDeditorV2` to get updates automatically, or
-  [add it from your phone](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/sdex/AndroidIDeditorV2).
 
 Release APKs are signed with this certificate (SHA-256):
 
