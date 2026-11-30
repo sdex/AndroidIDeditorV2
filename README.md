@@ -84,17 +84,12 @@ Instant Apply, licenses, and moving to a new phone are covered in the
 
 ## Privacy
 
-- The app doesn't show ads or include analytics or tracking libraries.
-- Instant Apply sends the license server only what it needs to tie the license to one device: the
-  license key, a device key the app creates, a device hash, and the device model.
-- The app never sends logs on its own; you choose when to send them.
-
-Details: [Privacy Policy](https://sdex.dev/iap/privacy.html)
+- The app has no ads, analytics or tracking libraries.
+- The IDs you set never leave the phone.
+- The app checks GitHub about once a month for a new version.
+- The app never sends logs on its own. It sends them only when you choose to, with **Contact us**.
 
 ## Terms
 
 The app is provided as is, free, and without any guarantees or support. \
 It edits system files with root, so you use it at your own risk: always make backups.
-
-Instant Apply is sold under the [Terms of Service](https://sdex.dev/iap/terms.html): buying or
-activating a license means agreeing to them.
