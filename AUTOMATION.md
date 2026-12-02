@@ -1,7 +1,7 @@
 # Changing IDs from other apps
 
 Tasker and other automation apps, scripts over `adb`, and your own apps can change an app's ID by
-sending Device ID Changer a broadcast. A request has the same options as the edit dialog, and the
+sending Device ID Changer a broadcast. A request has the same options as the editor, and the
 answer says whether the change worked.
 
 ## Before you start
@@ -70,7 +70,7 @@ Device ID Changer is a Tasker plugin, so Tasker doesn't need an intent or extras
 3. Pick the app with the list button, or type its package name. Leave **New ID** empty for a new
    random ID on every run, or type an ID. Both fields also take Tasker variables, such as `%pkg`
    or `%myid`.
-4. Set **Instant apply** and **Clear the app's data** as in the edit dialog, and tap **Save**.
+4. Set **Instant apply** and **Clear the app's data** as in the editor, and tap **Save**.
 
 Tasker waits for the change to finish, up to the action's timeout, and then sets these variables
 for the following actions:
