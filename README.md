@@ -2,10 +2,9 @@
 
 Change the Android ID of any app on a rooted device, with or without a reboot.
 
-Device ID Changer lists your apps with their Android IDs (SSAID) and lets you set a new one,
-generate a random one, back it up, and restore it. Since Android 8, each app gets its own ID, so you
-can change the ID one app sees without touching the others. It works with Magisk, KernelSU and
-APatch.
+Device ID Changer lists your apps with their Android IDs (SSAID). You can set a new ID, generate a
+random one, back it up, and restore it. Since Android 8, each app gets its own ID, so you can change
+the ID one app sees without touching the others. The app works with Magisk, KernelSU and APatch.
 
 Website: **[sdex.dev/id](https://sdex.dev/id/)**
 
@@ -15,8 +14,8 @@ Website: **[sdex.dev/id](https://sdex.dev/id/)**
 ## Download
 
 **[Latest APK from GitHub Releases](https://github.com/sdex/AndroidIDeditorV2/releases/latest)**:
-  download the `.apk` and install it. To update, install the new APK over the old one; your backups
-  and activation are kept.
+download the `.apk` and install it. To update, install the new APK over the old one. The app keeps
+your backups and activation.
 
 Release APKs are signed with this certificate (SHA-256):
 
@@ -36,11 +35,14 @@ Release APKs are signed with this certificate (SHA-256):
 - Instant Apply: the new ID takes effect without a reboot
 - Instant Apply: change IDs from Tasker, scripts or other apps, see [AUTOMATION.md](AUTOMATION.md)
 
-## Instant Apply
+## Instant Apply (paid)
 
-A new ID normally needs a reboot. With Instant Apply, it works as soon as you save it: only the app
-you changed is stopped, so it picks up the new ID while the rest of the phone keeps running. See
-[how to change the Android ID without a reboot](WithoutReboot.md).
+Instant Apply is a paid feature. The editor is free. You buy Instant Apply once, and the license
+covers one device.
+
+A new ID normally needs a reboot. With Instant Apply, the new ID works as soon as you save it.
+Instant Apply stops only the app you changed, so that app picks up the new ID. The rest of the phone
+keeps running. See [how to change the Android ID without a reboot](WithoutReboot.md).
 
 - [Watch it in 50 seconds](https://youtu.be/Yr4Y9-B1S6A)
 - [Complete guide, from install to changing an ID (5 min)](https://youtu.be/1r_ccsPTWyk)
@@ -49,7 +51,7 @@ you changed is stopped, so it picks up the new ID while the rest of the phone ke
 
 ## Requirements
 
-- Root, for example, Magisk. The app doesn't work without it.
+- Root (for example, Magisk, KernelSU, APatch).
 - Android 8 or later.
 
 ## How to use
@@ -67,27 +69,27 @@ Android creates an ID for an app only when that app reads it for the first time.
 then come back to Device ID Changer. Apps that never read the ID never appear.
 
 **Why does an app still see its old ID?** \
-Some apps keep their own copy of the ID, so their data has to be cleared too. With Instant Apply,
-turn on **Clear the app's data** before you tap **Save**: Device ID Changer applies the new ID first,
-then clears that app's data. Only the Android ID changes: apps that use other device fingerprinting
-signals can still recognize the device.
+Some apps keep their own copy of the ID, so you must clear their data too. With Instant Apply,
+turn on **Clear the app's data** before you tap **Save**. Device ID Changer applies the new ID
+first, then clears that app's data. The app changes only the Android ID. Apps that use other
+signals to fingerprint the device can still recognize it.
 
 **How do I restore an app's original ID?** \
-Restore it from a backup, or uninstall that app, reboot, and install it again: Android derives the
-ID from the app's signature, so you get the original ID back.
+Restore it from a backup. You can also uninstall that app, reboot, and install it again. Android
+derives the ID from the app's signature, so you get the original ID back.
 
-Instant Apply, licenses, and moving to a new phone are covered in the
-[full FAQ](https://sdex.dev/iap/faq.html). For errors and setup problems, see
-[Troubleshooting](Troubleshooting.md).
+The [full FAQ](https://sdex.dev/iap/faq.html) covers Instant Apply, licenses, and moving to a new
+phone. For errors and setup problems, see [Troubleshooting](Troubleshooting.md).
 
 ## Privacy
 
-- The app has no ads, analytics or tracking libraries.
+- Device ID Changer has no ads, analytics or tracking libraries.
 - The IDs you set never leave the phone.
 - The app checks GitHub about once a month for a new version.
 - The app never sends logs on its own. It sends them only when you choose to, with **Contact us**.
 
 ## Terms
 
-The app is provided as is, free, and without any guarantees or support. \
-It edits system files with root, so you use it at your own risk: always make backups.
+Device ID Changer is free and provided as is, without any guarantees or support. Instant Apply is
+sold separately on its own terms. \
+It edits system files with root, so you use it at your own risk. Always make backups.
