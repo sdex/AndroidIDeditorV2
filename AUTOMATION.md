@@ -8,6 +8,9 @@ answer says whether the change worked.
 
 - Instant Apply must be activated and set up, and the **Instant apply** page must show **Active**.
   Requests apply IDs through it.
+- After every reboot, open Device ID Changer and go to the **Instant apply** page before you send a
+  request. Instant Apply starts again only when the app is opened, so until then every request is
+  refused with `PLUGIN_UNAVAILABLE`. An automation that runs at boot has to wait for this.
 - Requests are off by default. To turn them on, open the **⋮** menu on the **Instant apply** page and
   check **Allow other apps to change IDs**. Uncheck it to turn them off again.
 - Device ID Changer needs root, as it does for everything else.
@@ -78,12 +81,13 @@ for the following actions:
 | Variable | Value |
 |---|---|
 | `%new_id` | The ID that was saved, including a random one. Empty when nothing was saved. |
-| `%id_status` | `APPLIED`, `SAVED_REBOOT_REQUIRED`, `APPLY_FAILED` or `INVALID_REQUEST`, as in [The answer](#the-answer). |
+| `%id_status` | `APPLIED`, `APPLIED_UNCONFIRMED`, `SAVED_REBOOT_REQUIRED`, `APPLY_FAILED` or `INVALID_REQUEST`, as in [The answer](#the-answer). |
 | `%id_error` | The `error` code from [The answer](#the-answer), such as `REQUESTS_DISABLED`. Empty on success. |
 | `%errmsg` | What went wrong, in words, when the action failed. |
 
 The action fails with `APPLY_FAILED` and `INVALID_REQUEST`. Tasker then stops the task and shows
-`%errmsg`, unless you check **Continue Task After Error** in the action.
+`%errmsg`, unless you check **Continue Task After Error** in the action. With `APPLIED_UNCONFIRMED`
+the action succeeds, so check `%id_status` if your task must know the difference.
 
 MacroDroid and Automate can use the same plugin, through their action for Tasker and Locale
 plugins.
@@ -133,7 +137,7 @@ Don't send the request with `FLAG_RECEIVER_FOREGROUND`. Android gives a foregrou
 
 ## The answer
 
-- Result code: `-1` for `APPLIED` and `SAVED_REBOOT_REQUIRED`, `1` for `APPLY_FAILED`, and `2` for
+- Result code: `-1` for `APPLIED`, `APPLIED_UNCONFIRMED` and `SAVED_REBOOT_REQUIRED`, `1` for `APPLY_FAILED`, and `2` for
   `INVALID_REQUEST`. If the request never reaches Device ID Changer, the code stays at the value you
   sent it with.
 - Result data: the status.
@@ -144,6 +148,7 @@ Don't send the request with `FLAG_RECEIVER_FOREGROUND`. Android gives a foregrou
 | Status | ID saved | Meaning |
 |---|---|---|
 | `APPLIED` | yes | The app now runs with its new ID. |
+| `APPLIED_UNCONFIRMED` | yes | Instant Apply ran, but it couldn't confirm that the app got the new ID. It usually did. Open the app to check, or reboot to be sure. |
 | `SAVED_REBOOT_REQUIRED` | yes | `instant_apply` was `false`. The ID takes effect after a reboot. |
 | `APPLY_FAILED` | yes | Applying the ID failed, see `error`. A reboot applies it. |
 | `INVALID_REQUEST` | no | Nothing changed, see `error`. |
@@ -153,7 +158,8 @@ Don't send the request with `FLAG_RECEIVER_FOREGROUND`. Android gives a foregrou
 | `REQUESTS_DISABLED` | Check **Allow other apps to change IDs** in the **⋮** menu on the **Instant apply** page. |
 | `INVALID_INPUT` | Check the request. `package_name` must be there, and each extra must have the type shown in the table above. The ID must be 16 characters (64 for `android`) of digits and the letters A to F, and differ from the current one. The app must already have an ID, so open it once and try again. `user_id` must be a user on the phone. |
 | `ANDROID_NOT_SUPPORTED` | Instant Apply doesn't support the Android version on this phone. |
-| `PLUGIN_UNAVAILABLE` | Instant Apply can't run right now. Open Device ID Changer with an internet connection and go to the **Instant apply** page. Check that it's activated and shows **Active**, and reboot if it asks you to. Also check that the app has superuser access. |
+| `PLUGIN_UNAVAILABLE` | Instant Apply can't run right now. Open Device ID Changer with an internet connection and go to the **Instant apply** page. Check that it's activated and shows **Active**, and reboot if it asks you to. Also check that the app has superuser access. After a reboot this is the answer until you open the app. |
+
 | `INTERNAL_ERROR` | Try again. If it keeps failing, tap **Contact us** in the app to send a report. With `APPLY_FAILED`, the ID is already saved and a reboot applies it. |
 
 ## Good to know
