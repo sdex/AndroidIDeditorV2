@@ -56,7 +56,7 @@ keeps running. See [how to change the Android ID without a reboot](WithoutReboot
 
 ## How to use
 
-1. Open the app and grant superuser access.
+1. Open the app and grant root access.
 2. Pick an app from the list.
 3. Enter a new ID or tap **Set Random ID**.
 4. Tap **Save**.
@@ -86,7 +86,7 @@ phone. For errors and setup problems, see [Troubleshooting](Troubleshooting.md).
 - Device ID Changer has no ads, analytics or tracking libraries.
 - The IDs you set never leave the phone.
 - The app checks GitHub about once a month for a new version.
-- The app never sends logs on its own. It sends them only when you choose to, with **Contact us**.
+- The app sends logs only when you choose to, with **Contact us**.
 
 ## Terms
 

@@ -3,9 +3,9 @@
 Android loads the Android IDs (SSAID) of all apps when the device starts. A new ID that Device ID
 Changer saves normally takes effect only after a reboot.
 
-**Instant Apply** removes that reboot. When you tap **Save**, the new ID is applied right away. Only
-the app you changed is stopped, so it picks up the new ID while the rest of the phone keeps running.
-You can also turn on **Clear the app's data** to clear that app's data after the new ID is applied.
+**Instant Apply** removes that reboot. When you tap **Save**, it applies the new ID right away. It
+stops only the app you changed, so that app picks up the new ID. The rest of the phone keeps running.
+To also clear that app's data after the new ID is applied, turn on **Clear the app's data**.
 
 ## How to set it up
 
