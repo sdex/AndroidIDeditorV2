@@ -37,8 +37,8 @@ Release APKs are signed with this certificate (SHA-256):
 
 ## Instant Apply (paid)
 
-Instant Apply is a paid feature. The editor is free. You buy Instant Apply once, and the license
-covers one device.
+Instant Apply is a paid feature. The editor is free. You buy Instant Apply once. A license
+covers one device, or more if you buy a pack.
 
 A new ID normally needs a reboot. With Instant Apply, the new ID works as soon as you save it.
 Instant Apply stops only the app you changed, so that app picks up the new ID. The rest of the phone
