@@ -24,7 +24,7 @@ Find your problem below. Each link opens the answer in the
 ## License and updates
 
 - ["This device was signed out"](https://sdex.dev/iap/faq.html#signed-out)
-- [The license refresh keeps failing](https://sdex.dev/iap/faq.html#refresh-fails)
+- ["Couldn't refresh the plugin files"](https://sdex.dev/iap/faq.html#refresh-fails)
 - ["This app version is no longer supported"](https://sdex.dev/iap/faq.html#unsupported-version)
 - [I have a new phone](https://sdex.dev/iap/faq.html#new-phone)
 
